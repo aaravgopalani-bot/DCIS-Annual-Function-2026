@@ -307,7 +307,10 @@ function updateThankYouSummary(parentName) {
 // 8. FORM SUBMISSION
 // ------------------------------------
 
-form.addEventListener("submit", function (event) {
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGaUyNAzvWKn0_CoBuAyz21DprArykRZydDVUQ5oo2MIQifei_na7tsDeAGNB2MGgi/exec";
+
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     if (!validateForm()) {
@@ -330,19 +333,32 @@ form.addEventListener("submit", function (event) {
         improvement: document.getElementById("improvement").value.trim()
     };
 
-    // Update the personalised thank-you screen
-    updateThankYouSummary(feedbackData.parentName);
+    try {
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(feedbackData)
+        });
 
-    // Current local testing mode: displays submitted data in the browser console.
-    // This does not save feedback to a central database.
-    console.log("Feedback submitted:", feedbackData);
+        console.log("Feedback submission sent:", feedbackData);
 
-    submitBtn.textContent = "Submitted!";
-    thankYouModal.classList.remove("hidden");
+        updateThankYouSummary(feedbackData.parentName);
+        submitBtn.textContent = "Submitted!";
+        thankYouModal.classList.remove("hidden");
 
-    // Prevent another submission from this displayed form.
-    submitBtn.disabled = true;
+    } catch (error) {
+        console.error("Submission error:", error);
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Feedback";
+
+        alert("We couldn't send your feedback. Please try again.");
+    }
 });
+
 
 // ------------------------------------
 // 9. RESET FORM
