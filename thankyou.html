@@ -1,28 +1,75 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Thank You</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e1b4b">
+
+    <title>Thank You | Divine Child International School</title>
+
     <link rel="stylesheet" href="css/Style.css">
 </head>
 
-<body>
+<body class="final-page-body">
 
-    <div class="thankyou-container">
-        <h1>Thank You!</h1>
-
-        <h2>Your Feedback Has Been Submitted Successfully.</h2>
-
-        <p>
-            Thank you for taking the time to share
-            your valuable feedback with us.
-        </p>
-
-        <p>
-            Your suggestions help us improve
-            future events.
-        </p>
+    <div class="animated-background" aria-hidden="true">
+        <span class="orb orb-one"></span>
+        <span class="orb orb-two"></span>
+        <span class="orb orb-three"></span>
+        <div class="particle-field"></div>
     </div>
+
+    <main class="final-thankyou-card">
+
+        <img
+            class="final-school-logo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkM5sY4LW0p5vemj52JHkyZe9iLADmkr3dTv8LCciVeA&s=10"
+            alt="Divine Child International School logo"
+        >
+
+        <div class="success-animation final-check">
+            <span>✓</span>
+        </div>
+
+        <span class="badge">Annual Function 2026</span>
+
+        <h1>Thank You for Your Valuable Feedback!</h1>
+
+        <p class="final-lead">
+            Your voice helps us make every celebration better.
+        </p>
+
+        <p>
+            We truly appreciate you taking the time to share your experience.
+            Your thoughts and suggestions will help us make future school
+            events even more memorable.
+        </p>
+
+        <div class="final-highlight">
+            <strong>Your Voice Matters!</strong>
+            <span>Together, we make every celebration memorable.</span>
+        </div>
+
+        <p class="final-signoff">
+            With gratitude,<br>
+            <strong>Divine Child International School</strong>
+        </p>
+
+    </main>
+
+    <script>
+        document.addEventListener("pointermove", function (event) {
+            document.documentElement.style.setProperty(
+                "--pointer-x",
+                (event.clientX / window.innerWidth * 100) + "%"
+            );
+
+            document.documentElement.style.setProperty(
+                "--pointer-y",
+                (event.clientY / window.innerHeight * 100) + "%"
+            );
+        }, { passive: true });
+    </script>
 
 </body>
 </html>
