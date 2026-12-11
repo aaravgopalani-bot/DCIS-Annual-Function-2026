@@ -6,6 +6,7 @@ const form = document.getElementById("feedbackForm");
 const standardSelect = document.getElementById("Standard");
 const divisionSelect = document.getElementById("Division");
 const thankYouModal = document.getElementById("thankYouModal");
+const completionModal = document.getElementById("completionModal");
 const submitBtn = document.getElementById("submitBtn");
 
 // ------------------------------------
@@ -227,30 +228,36 @@ function validateForm() {
     // Check mood selection
     if (!pulseState.mood) {
         showError("mood", "Please select how the Annual Function made you feel.");
+
         document.querySelector('[data-group="mood"]').scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
+
         return false;
     }
 
     // Check at least one highlight
     if (pulseState.highlights.length === 0) {
         showError("highlights", "Please select at least one favourite moment.");
+
         document.querySelector('[data-group="highlights"]').scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
+
         return false;
     }
 
     // Check one-word selection
     if (!pulseState.oneWord) {
         showError("oneWord", "Please choose one word to describe the Annual Function.");
+
         document.querySelector(".one-word-columns").scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
+
         return false;
     }
 
@@ -260,10 +267,12 @@ function validateForm() {
 
     if (!allRatingsSelected) {
         showError("ratings", "Please rate all four categories before submitting.");
+
         document.querySelector(".ratings-list").scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
+
         return false;
     }
 
@@ -271,7 +280,7 @@ function validateForm() {
 }
 
 // ------------------------------------
-// 7. PERSONALIZED THANK YOU SUMMARY
+// 7. PERSONALISED THANK YOU SUMMARY
 // ------------------------------------
 
 function updateThankYouSummary(parentName) {
@@ -306,7 +315,6 @@ function updateThankYouSummary(parentName) {
 // ------------------------------------
 // 8. FORM SUBMISSION
 // ------------------------------------
-
 
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGaUyNAzvWKn0_CoBuAyz21DprArykRZydDVUQ5oo2MIQifei_na7tsDeAGNB2MGgi/exec";
 
@@ -346,7 +354,9 @@ form.addEventListener("submit", async function (event) {
         console.log("Feedback submission sent:", feedbackData);
 
         updateThankYouSummary(feedbackData.parentName);
+
         submitBtn.textContent = "Submitted!";
+
         thankYouModal.classList.remove("hidden");
 
     } catch (error) {
@@ -358,7 +368,6 @@ form.addEventListener("submit", async function (event) {
         alert("We couldn't send your feedback. Please try again.");
     }
 });
-
 
 // ------------------------------------
 // 9. RESET FORM
@@ -401,5 +410,43 @@ form.addEventListener("reset", function () {
         submitBtn.textContent = "Submit Feedback";
 
         thankYouModal.classList.add("hidden");
+        completionModal.classList.add("hidden");
+
     }, 0);
 });
+
+// ------------------------------------
+// 10. CLOSE SUMMARY AND SHOW FINAL THANK-YOU
+// ------------------------------------
+
+const closeThankYouBtn = document.getElementById("closeThankYouBtn");
+const doneBtn = document.getElementById("doneBtn");
+
+closeThankYouBtn.addEventListener("click", function () {
+    // Hide the personalized rating summary
+    thankYouModal.classList.add("hidden");
+
+    // Show the final school thank-you popup
+    completionModal.classList.remove("hidden");
+});
+
+doneBtn.addEventListener("click", function () {
+    // Close the final thank-you popup
+    completionModal.classList.add("hidden");
+});
+
+// ------------------------------------
+// 11. INTERACTIVE BACKGROUND
+// ------------------------------------
+
+document.addEventListener("pointermove", function (event) {
+    document.documentElement.style.setProperty(
+        "--pointer-x",
+        (event.clientX / window.innerWidth * 100) + "%"
+    );
+
+    document.documentElement.style.setProperty(
+        "--pointer-y",
+        (event.clientY / window.innerHeight * 100) + "%"
+    );
+}, { passive: true });
