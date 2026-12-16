@@ -4,7 +4,7 @@
     --gold: #F59E0B;
     --gold-light: #FEF3C7;
     --ivory: #FAF8F5;
-    --card-bg: #FFFFFF;
+    --card-bg: #fff;
     --text-main: #1F2937;
     --text-muted: #6B7280;
     --border: #E5E7EB;
@@ -44,7 +44,7 @@ textarea {
     font: inherit;
 }
 
-/* INTERACTIVE ANIMATED BACKGROUND */
+/* BACKGROUND */
 
 .animated-background {
     position: fixed;
@@ -55,27 +55,31 @@ textarea {
     background:
         radial-gradient(
             circle at var(--pointer-x) var(--pointer-y),
-            rgba(245, 158, 11, 0.12),
+            rgba(245, 158, 11, .12),
             transparent 28%
         ),
         linear-gradient(135deg, #faf8f5, #f1efff 55%, #fffaf0);
 }
 
-.animated-background::before,
-.animated-background::after {
+.animated-background:before,
+.animated-background:after {
     content: "";
     position: absolute;
     inset: -40%;
     pointer-events: none;
     background-image:
-        radial-gradient(circle, rgba(49, 46, 129, 0.15) 1.4px, transparent 1.8px);
+        radial-gradient(
+            circle,
+            rgba(49, 46, 129, .15) 1.4px,
+            transparent 1.8px
+        );
     background-size: 42px 42px;
     animation: particleDrift 48s linear infinite;
 }
 
-.animated-background::after {
+.animated-background:after {
     background-size: 67px 67px;
-    opacity: 0.5;
+    opacity: .5;
     animation-duration: 70s;
     animation-direction: reverse;
 }
@@ -85,7 +89,7 @@ textarea {
     display: block;
     border-radius: 50%;
     filter: blur(2px);
-    opacity: 0.28;
+    opacity: .28;
     animation: floatOrb 15s ease-in-out infinite alternate;
 }
 
@@ -119,14 +123,23 @@ textarea {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 20% 30%, rgba(245, 158, 11, 0.08), transparent 24%),
-        radial-gradient(circle at 80% 75%, rgba(49, 46, 129, 0.08), transparent 26%);
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(245, 158, 11, .08),
+            transparent 24%
+        ),
+        radial-gradient(
+            circle at 80% 75%,
+            rgba(49, 46, 129, .08),
+            transparent 26%
+        );
 }
 
 @keyframes particleDrift {
     from {
         transform: translate3d(0, 0, 0);
     }
+
     to {
         transform: translate3d(42px, 65px, 0);
     }
@@ -136,12 +149,13 @@ textarea {
     from {
         transform: translate3d(0, 0, 0) scale(1);
     }
+
     to {
         transform: translate3d(35px, -28px, 0) scale(1.12);
     }
 }
 
-/* MAIN PAGE */
+/* MAIN LAYOUT */
 
 .page-wrapper {
     position: relative;
@@ -156,11 +170,15 @@ textarea {
     justify-content: space-between;
     gap: 24px;
     padding: 28px 30px;
-    background: linear-gradient(125deg, var(--indigo-dark), var(--indigo-mid));
+    background: linear-gradient(
+        125deg,
+        var(--indigo-dark),
+        var(--indigo-mid)
+    );
     color: #fff;
     border-bottom: 5px solid var(--gold);
     border-radius: 18px 18px 10px 10px;
-    box-shadow: 0 12px 30px rgba(30, 27, 75, 0.16);
+    box-shadow: 0 12px 30px rgba(30, 27, 75, .16);
 }
 
 .welcome-text {
@@ -170,13 +188,13 @@ textarea {
 .badge {
     display: inline-block;
     padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, .35);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, .12);
     color: #fff;
-    font-size: 0.76rem;
+    font-size: .76rem;
     font-weight: 750;
-    letter-spacing: 0.08em;
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
@@ -203,9 +221,9 @@ textarea {
     display: grid;
     place-items: center;
     padding: 10px;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, .96);
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
 
 .school-logo {
@@ -222,10 +240,10 @@ textarea {
 .card {
     margin-top: 20px;
     padding: 25px 27px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(229, 231, 235, 0.95);
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid rgba(229, 231, 235, .95);
     border-radius: 15px;
-    box-shadow: 0 8px 22px rgba(31, 41, 55, 0.055);
+    box-shadow: 0 8px 22px rgba(31, 41, 55, .055);
 }
 
 .section-title {
@@ -256,7 +274,7 @@ textarea {
 
 .form-group label {
     font-weight: 650;
-    font-size: 0.94rem;
+    font-size: .94rem;
 }
 
 input,
@@ -270,14 +288,14 @@ textarea {
     background: #fff;
     color: var(--text-main);
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color .2s, box-shadow .2s;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     border-color: var(--indigo-mid);
-    box-shadow: 0 0 0 3px rgba(49, 46, 129, 0.12);
+    box-shadow: 0 0 0 3px rgba(49, 46, 129, .12);
 }
 
 textarea {
@@ -321,7 +339,7 @@ textarea {
     background: #fff;
     color: var(--text-main);
     cursor: pointer;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .choice-card .emoji {
@@ -338,7 +356,7 @@ textarea {
 .chip.selected {
     border-color: var(--indigo-mid);
     background: #eeedff;
-    box-shadow: 0 0 0 2px rgba(49, 46, 129, 0.1);
+    box-shadow: 0 0 0 2px rgba(49, 46, 129, .1);
 }
 
 .chip-group {
@@ -354,7 +372,7 @@ textarea {
     background: #fff;
     color: var(--text-main);
     cursor: pointer;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .one-word-columns {
@@ -397,7 +415,7 @@ textarea {
     min-height: 0;
     margin: 6px 0 0;
     color: #b91c1c;
-    font-size: 0.85rem;
+    font-size: .85rem;
     font-weight: 600;
 }
 
@@ -412,7 +430,7 @@ textarea {
     border-radius: 10px;
     background: #fffbeb;
     color: #66501b;
-    font-size: 0.83rem;
+    font-size: .83rem;
 }
 
 .ratings-list {
@@ -435,13 +453,15 @@ textarea {
 
 .rating-text {
     color: var(--text-muted);
-    font-size: 0.84rem;
+    font-size: .84rem;
 }
 
 .stars {
     display: flex;
     gap: 5px;
     flex-shrink: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
 }
 
 .stars span {
@@ -449,7 +469,7 @@ textarea {
     font-size: 2rem;
     line-height: 1;
     cursor: pointer;
-    transition: color 0.12s, transform 0.12s;
+    transition: color .12s, transform .12s;
 }
 
 .stars span.active,
@@ -465,7 +485,7 @@ textarea {
 
 .required-note {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: .85rem;
 }
 
 .action-buttons {
@@ -482,14 +502,18 @@ textarea {
     border-radius: 9px;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    transition: transform .2s, box-shadow .2s, opacity .2s;
 }
 
 .submit-btn {
     flex: 1;
-    background: linear-gradient(120deg, var(--indigo-dark), var(--indigo-mid));
+    background: linear-gradient(
+        120deg,
+        var(--indigo-dark),
+        var(--indigo-mid)
+    );
     color: #fff;
-    box-shadow: 0 6px 15px rgba(49, 46, 129, 0.18);
+    box-shadow: 0 6px 15px rgba(49, 46, 129, .18);
 }
 
 .reset-btn {
@@ -501,23 +525,30 @@ textarea {
 .reset-btn:hover,
 .close-thankyou-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 17px rgba(30, 27, 75, 0.16);
+    box-shadow: 0 7px 17px rgba(30, 27, 75, .16);
 }
 
 button:disabled {
-    opacity: 0.6;
+    opacity: .6;
     cursor: not-allowed;
     transform: none;
+}
+button:focus-visible,
+.choice-card:focus-visible,
+.chip:focus-visible,
+.stars span:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
 }
 
 .page-footer {
     text-align: center;
     padding: 25px 10px 8px;
     color: var(--text-muted);
-    font-size: 0.82rem;
+    font-size: .82rem;
 }
 
-/* THANK-YOU MODALS */
+/* MODAL BASE */
 
 .hidden {
     display: none !important;
@@ -531,7 +562,7 @@ button:disabled {
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(17, 24, 39, 0.68);
+    background: rgba(17, 24, 39, .68);
     backdrop-filter: blur(7px);
     overflow-y: auto;
 }
@@ -548,7 +579,7 @@ button:disabled {
     background: #fff;
     border-radius: 19px;
     border-top: 6px solid var(--gold);
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .28);
 }
 
 .success-animation {
@@ -562,7 +593,7 @@ button:disabled {
     color: #15803d;
     font-size: 2rem;
     font-weight: 800;
-    animation: popIn 0.5s ease both;
+    animation: popIn .5s ease both;
 }
 
 .success-animation span {
@@ -580,8 +611,10 @@ button:disabled {
 
 .thank-you-message {
     color: var(--text-muted);
-    font-size: 0.93rem;
+    font-size: .93rem;
 }
+
+/* RATING SUMMARY */
 
 .summary-box {
     display: grid;
@@ -599,8 +632,8 @@ button:disabled {
     margin: 0;
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.76rem;
-    letter-spacing: 0.08em;
+    font-size: .76rem;
+    letter-spacing: .08em;
 }
 
 .average-rating {
@@ -631,7 +664,7 @@ button:disabled {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    font-size: 0.87rem;
+    font-size: .87rem;
 }
 
 .rating-summary-row strong {
@@ -639,121 +672,246 @@ button:disabled {
     color: var(--indigo-mid);
 }
 
-.final-thank-you {
-    padding: 12px;
-    border-radius: 10px;
-    background: #fffbeb;
-}
+/* COMBINED THANK-YOU PAGE */
 
-.final-thank-you h3 {
-    margin: 0;
-    color: #8a5a00;
-}
-
-.final-thank-you p {
-    margin: 3px 0 0;
-    color: #75551c;
-    font-size: 0.88rem;
-}
-
-.success-message {
-    margin-top: 14px;
-    color: #15803d;
-    font-size: 0.86rem;
-    font-weight: 700;
-}
-
-.close-thankyou-btn {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    margin: 18px auto 0;
-    background: linear-gradient(120deg, var(--indigo-dark), var(--indigo-mid));
-    color: #fff;
-}
-
-/* SECOND THANK-YOU POPUP */
-
-.completion-card {
+.combined-thankyou-card {
     position: relative;
+    isolation: isolate;
     width: 100%;
-    max-width: 650px;
+    max-width: 540px;
     max-height: calc(100vh - 32px);
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
-    margin: auto;
-    padding: 35px 30px;
+    padding: 30px 28px;
     text-align: center;
-    background: rgba(255, 255, 255, 0.97);
-    border: 1px solid rgba(255, 255, 255, 0.8);
     border-top: 6px solid var(--gold);
-    border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
-    animation: popIn 0.45s ease both;
+    background: rgba(255, 255, 255, .98);
 }
 
-.completion-card .final-school-logo {
-    display: block;
-    width: 145px;
-    max-height: 125px;
-    object-fit: contain;
-    margin: 0 auto 15px;
+/* Sparkle background */
+
+.combined-thankyou-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(245, 158, 11, .24) 1px, transparent 2px),
+        radial-gradient(circle, rgba(49, 46, 129, .13) 1px, transparent 2px);
+    background-size: 34px 34px, 49px 49px;
+    background-position: 0 0, 15px 20px;
+    animation: thankYouSparkles 18s linear infinite;
+    opacity: .45;
 }
 
-.completion-card .final-check {
-    width: 65px;
-    height: 65px;
-    font-size: 2.2rem;
+@keyframes thankYouSparkles {
+    from {
+        background-position: 0 0, 15px 20px;
+    }
+
+    to {
+        background-position: 34px 50px, 64px 69px;
+    }
 }
+
+/* Parent name */
+
+.combined-thankyou-card .personal-thanks {
+    position: relative;
+    margin: 0 0 17px;
+    color: var(--indigo-dark);
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    line-height: 1.3;
+}
+
+/* Animated checkmark */
+
+.combined-success-check {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 13px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 2.4rem;
+    box-shadow: 0 0 0 7px rgba(220, 252, 231, .55);
+    animation: successPop .65s ease both;
+}
+
+@keyframes successPop {
+    0% {
+        opacity: 0;
+        transform: scale(.35) rotate(-20deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.15) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Event badge */
 
 .completion-badge {
+    display: inline-block;
+    margin: 5px 0 12px;
+    padding: 7px 14px;
     background: var(--indigo-dark);
-    margin: 8px 0 14px;
+    color: #fff;
+    border: 0;
 }
 
-.completion-card h1 {
+/* Thank-you paragraph */
+
+.combined-thankyou-card .thank-you-message {
+    margin: 8px 0 15px;
+    color: var(--text-muted);
+    font-size: .94rem;
+    line-height: 1.6;
+}
+
+/* Appreciation highlight */
+
+.combined-thankyou-card .final-highlight {
+    display: grid;
+    gap: 4px;
+    margin: 18px 0;
+    padding: 16px 13px;
+    border-radius: 13px;
+    border: 1px solid #f5dfaa;
+    background: #fffbeb;
+    color: #805600;
+}
+
+.combined-thankyou-card .final-highlight strong {
+    font-size: 1.15rem;
+    color: #8a5a00;
+}
+
+.combined-thankyou-card .final-highlight span {
+    font-size: .9rem;
+}
+
+/* Final description */
+
+.combined-thankyou-card .completion-description {
+    margin: 14px 0;
+    color: var(--text-muted);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+/* School sign-off */
+
+.combined-thankyou-card .final-signoff {
+    margin: 16px 0 0;
+    color: var(--text-muted);
+    font-size: .9rem;
+}
+
+.combined-thankyou-card .final-signoff strong {
+    color: var(--indigo-dark);
+}
+
+/* Done button */
+
+.combined-thankyou-card .close-thankyou-btn {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    margin: 20px auto 0;
+    background: linear-gradient(
+        120deg,
+        var(--indigo-dark),
+        var(--indigo-mid)
+    );
+    color: #fff;
+}
+
+/* OLD STANDALONE THANK-YOU PAGE STYLES
+   Kept in case thankyou.html is used separately. */
+
+.final-page-body {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    min-height: 100vh;
+}
+
+.final-thankyou-card {
+    position: relative;
+    width: min(100%, 650px);
+    padding: 42px 38px;
+    text-align: center;
+    background: rgba(255, 255, 255, .94);
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-top: 6px solid var(--gold);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(30, 27, 75, .15);
+    backdrop-filter: blur(10px);
+}
+
+.final-school-logo {
+    display: block;
+    width: 155px;
+    max-height: 135px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.final-check {
+    width: 70px;
+    height: 70px;
+    font-size: 2.4rem;
+}
+
+.final-thankyou-card .badge {
+    background: var(--indigo-dark);
+    margin: 5px 0 14px;
+}
+
+.final-thankyou-card h1 {
     margin: 8px 0 12px;
     color: var(--indigo-dark);
-    font-size: clamp(1.7rem, 5vw, 2.4rem);
-    line-height: 1.2;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.15;
 }
 
-.completion-lead {
-    font-size: 1.1rem;
+.final-thankyou-card p {
+    color: var(--text-muted);
+}
+
+.final-thankyou-card .final-lead {
+    font-size: 1.12rem;
     font-weight: 700;
     color: var(--indigo-mid);
 }
 
-.completion-description {
-    color: var(--text-muted);
-    line-height: 1.7;
-}
-
-.completion-card .final-highlight {
+.final-highlight {
     display: grid;
     gap: 3px;
-    margin: 22px 0;
+    margin: 24px 0;
     padding: 17px;
     border-radius: 13px;
     background: #fffbeb;
     color: #805600;
 }
 
-.completion-card .final-highlight strong {
+.final-highlight strong {
     font-size: 1.2rem;
 }
 
-.completion-card .final-signoff {
-    margin-bottom: 0;
-    color: var(--text-muted);
+.final-signoff {
+    margin-bottom: 0 !important;
 }
 
-.completion-card .final-signoff strong {
+.final-signoff strong {
     color: var(--indigo-dark);
-}
-
-.completion-card .close-thankyou-btn {
-    margin-top: 22px;
 }
 
 /* ANIMATIONS */
@@ -761,11 +919,13 @@ button:disabled {
 @keyframes popIn {
     0% {
         opacity: 0;
-        transform: scale(0.5);
+        transform: scale(.5);
     }
+
     75% {
         transform: scale(1.12);
     }
+
     100% {
         opacity: 1;
         transform: scale(1);
@@ -775,6 +935,7 @@ button:disabled {
 /* MOBILE RESPONSIVENESS */
 
 @media (max-width: 680px) {
+
     body {
         padding: 12px 10px 30px;
     }
@@ -834,26 +995,32 @@ button:disabled {
         padding: 22px 16px;
     }
 
-    .rating-summary-row {
-        font-size: 0.82rem;
-    }
-
-    .completion-card {
-        padding: 27px 18px;
+    .combined-thankyou-card {
+        max-width: 540px;
         max-height: calc(100vh - 20px);
         max-height: calc(100dvh - 20px);
+        padding: 24px 17px;
     }
 
-    .completion-card .final-school-logo {
-        width: 125px;
+    .rating-summary-row {
+        font-size: .82rem;
     }
 
-    .completion-description {
-        font-size: 0.92rem;
+    .final-page-body {
+        padding: 14px;
+    }
+
+    .final-thankyou-card {
+        padding: 30px 20px;
+    }
+
+    .final-school-logo {
+        width: 130px;
     }
 }
 
 @media (max-width: 380px) {
+
     .action-buttons {
         flex-direction: column;
     }
@@ -863,19 +1030,24 @@ button:disabled {
     }
 
     .rating-summary-row {
-        font-size: 0.77rem;
+        font-size: .77rem;
+    }
+
+    .combined-thankyou-card {
+        padding: 21px 13px;
     }
 }
 
 /* ACCESSIBILITY: REDUCE MOTION WHEN REQUESTED */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: .01ms !important;
     }
 }
