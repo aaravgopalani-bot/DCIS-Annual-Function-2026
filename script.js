@@ -6,8 +6,8 @@ const form = document.getElementById("feedbackForm");
 const standardSelect = document.getElementById("Standard");
 const divisionSelect = document.getElementById("Division");
 const thankYouModal = document.getElementById("thankYouModal");
-const completionModal = document.getElementById("completionModal");
 const submitBtn = document.getElementById("submitBtn");
+const doneBtn = document.getElementById("doneBtn");
 
 // ------------------------------------
 // 2. DIVISION DROPDOWN
@@ -22,7 +22,6 @@ standardSelect.addEventListener("change", function () {
     divisionSelect.innerHTML =
         '<option value="" disabled selected>Select Division</option>';
 
-    // Nursery to Grade 3
     if (
         ["Nursery", "LKG", "UKG", "Jr. KG", "Sr. KG"].includes(selectedStandard) ||
         (classNumber >= 1 && classNumber <= 3)
@@ -31,28 +30,16 @@ standardSelect.addEventListener("change", function () {
             "Star", "Sun", "Moon", "Venus",
             "Ruby (CIE)", "Emerald (CIE)"
         ];
-    }
-
-    // Grade 4
-    else if (classNumber === 4) {
+    } else if (classNumber === 4) {
         divisions = ["Star", "Sun", "Moon", "Venus"];
-    }
-
-    // Grade 5
-    else if (classNumber === 5) {
+    } else if (classNumber === 5) {
         divisions = [
             "Star", "Sun", "Moon", "Venus",
             "Ruby (CIE)", "Emerald (CIE)"
         ];
-    }
-
-    // Grades 6 to 10
-    else if (classNumber >= 6 && classNumber <= 10) {
+    } else if (classNumber >= 6 && classNumber <= 10) {
         divisions = ["A", "B", "C", "D", "E", "CIE"];
-    }
-
-    // Grades 11 and 12
-    else if (classNumber === 11 || classNumber === 12) {
+    } else if (classNumber === 11 || classNumber === 12) {
         divisions = [
             "Commerce A", "Commerce B",
             "Humanities", "Science", "CIE"
@@ -88,7 +75,6 @@ document.querySelectorAll("[data-group]").forEach(groupEl => {
         const value = button.dataset.value;
 
         if (mode === "single") {
-            // Remove selection from other buttons in the same question
             document.querySelectorAll(`[data-group="${groupName}"] button`)
                 .forEach(btn => btn.classList.remove("selected"));
 
@@ -213,21 +199,22 @@ function clearAllErrors() {
 }
 
 // ------------------------------------
-// 6. VALIDATION
+// 6. FORM VALIDATION
 // ------------------------------------
 
 function validateForm() {
     clearAllErrors();
 
-    // Check normal HTML fields
     if (!form.checkValidity()) {
         form.reportValidity();
         return false;
     }
 
-    // Check mood selection
     if (!pulseState.mood) {
-        showError("mood", "Please select how the Annual Function made you feel.");
+        showError(
+            "mood",
+            "Please select how the Annual Function made you feel."
+        );
 
         document.querySelector('[data-group="mood"]').scrollIntoView({
             behavior: "smooth",
@@ -237,9 +224,11 @@ function validateForm() {
         return false;
     }
 
-    // Check at least one highlight
     if (pulseState.highlights.length === 0) {
-        showError("highlights", "Please select at least one favourite moment.");
+        showError(
+            "highlights",
+            "Please select at least one favourite moment."
+        );
 
         document.querySelector('[data-group="highlights"]').scrollIntoView({
             behavior: "smooth",
@@ -249,9 +238,11 @@ function validateForm() {
         return false;
     }
 
-    // Check one-word selection
     if (!pulseState.oneWord) {
-        showError("oneWord", "Please choose one word to describe the Annual Function.");
+        showError(
+            "oneWord",
+            "Please choose one word to describe the Annual Function."
+        );
 
         document.querySelector(".one-word-columns").scrollIntoView({
             behavior: "smooth",
@@ -261,12 +252,14 @@ function validateForm() {
         return false;
     }
 
-    // Check all four ratings
     const allRatingsSelected = Object.values(starRatings)
         .every(rating => rating > 0);
 
     if (!allRatingsSelected) {
-        showError("ratings", "Please rate all four categories before submitting.");
+        showError(
+            "ratings",
+            "Please rate all four categories before submitting."
+        );
 
         document.querySelector(".ratings-list").scrollIntoView({
             behavior: "smooth",
@@ -280,14 +273,12 @@ function validateForm() {
 }
 
 // ------------------------------------
-// 7. PERSONALISED THANK YOU SUMMARY
+// 7. PERSONALISED THANK-YOU SUMMARY
 // ------------------------------------
 
 function updateThankYouSummary(parentName) {
-    // Display parent's name
     document.getElementById("summaryParent").textContent = parentName;
 
-    // Calculate average of all four ratings
     const allRatings = Object.values(starRatings);
 
     const averageRating = (
@@ -298,7 +289,6 @@ function updateThankYouSummary(parentName) {
     document.getElementById("summaryRating").textContent =
         `${averageRating} / 5`;
 
-    // Display individual ratings
     document.getElementById("summaryPerformance").textContent =
         `${starRatings.performance}/5 ⭐`;
 
@@ -313,10 +303,15 @@ function updateThankYouSummary(parentName) {
 }
 
 // ------------------------------------
-// 8. FORM SUBMISSION
+// 8. GOOGLE SHEETS CONNECTION
 // ------------------------------------
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwGaUyNAzvWKn0_CoBuAyz21DprArykRZydDVUQ5oo2MIQifei_na7tsDeAGNB2MGgi/exec";
+const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwGaUyNAzvWKn0_CoBuAyz21DprArykRZydDVUQ5oo2MIQifei_na7tsDeAGNB2MGgi/exec";
+
+// ------------------------------------
+// 9. FORM SUBMISSION
+// ------------------------------------
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -353,10 +348,24 @@ form.addEventListener("submit", async function (event) {
 
         console.log("Feedback submission sent:", feedbackData);
 
+        // Show the parent's name and ratings on the combined thank-you page.
         updateThankYouSummary(feedbackData.parentName);
+
+        // Lock all form controls after submission.
+        form.querySelectorAll("input, select, textarea, button")
+            .forEach(control => {
+                control.disabled = true;
+            });
+
+        // Make sure rating stars cannot be clicked again.
+        document.querySelectorAll(".stars span").forEach(star => {
+            star.style.pointerEvents = "none";
+            star.setAttribute("tabindex", "-1");
+        });
 
         submitBtn.textContent = "Submitted!";
 
+        // Display the one combined thank-you page.
         thankYouModal.classList.remove("hidden");
 
     } catch (error) {
@@ -370,7 +379,7 @@ form.addEventListener("submit", async function (event) {
 });
 
 // ------------------------------------
-// 9. RESET FORM
+// 10. RESET FORM
 // ------------------------------------
 
 form.addEventListener("reset", function () {
@@ -410,33 +419,26 @@ form.addEventListener("reset", function () {
         submitBtn.textContent = "Submit Feedback";
 
         thankYouModal.classList.add("hidden");
-        completionModal.classList.add("hidden");
 
     }, 0);
 });
 
 // ------------------------------------
-// 10. CLOSE SUMMARY AND SHOW FINAL THANK-YOU
+// 11. DONE BUTTON
 // ------------------------------------
-
-const closeThankYouBtn = document.getElementById("closeThankYouBtn");
-const doneBtn = document.getElementById("doneBtn");
-
-closeThankYouBtn.addEventListener("click", function () {
-    // Hide the personalized rating summary
-    thankYouModal.classList.add("hidden");
-
-    // Show the final school thank-you popup
-    completionModal.classList.remove("hidden");
-});
 
 doneBtn.addEventListener("click", function () {
-    // Close the final thank-you popup
-    completionModal.classList.add("hidden");
+    // Browsers may block closing a tab opened by scanning a QR code.
+    window.close();
+
+    // If the browser blocks it, tell the visitor they can close the tab.
+    setTimeout(function () {
+        doneBtn.textContent = "You may close this tab";
+    }, 500);
 });
 
 // ------------------------------------
-// 11. INTERACTIVE BACKGROUND
+// 12. INTERACTIVE BACKGROUND
 // ------------------------------------
 
 document.addEventListener("pointermove", function (event) {
