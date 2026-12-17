@@ -306,7 +306,7 @@ function updateThankYouSummary(parentName) {
 // 8. GOOGLE SHEETS CONNECTION
 // ------------------------------------
 
-const SCRIPT_URL =
+    const SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbwGaUyNAzvWKn0_CoBuAyz21DprArykRZydDVUQ5oo2MIQifei_na7tsDeAGNB2MGgi/exec";
 
 // ------------------------------------
