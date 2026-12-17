@@ -307,7 +307,7 @@ function updateThankYouSummary(parentName) {
 // ------------------------------------
 
 const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbxdJB8xYf3ggBI92FbDV-9LkL-XIDTNplAj3GV83gK9TqXzBedJ8JnPM-FA_Z-cxk9K7g/exec";
+    "https://script.google.com/macros/s/AKfycbwGaUyNAzvWKn0_CoBuAyz21DprArykRZydDVUQ5oo2MIQifei_na7tsDeAGNB2MGgi/exec";
 
 // ------------------------------------
 // 9. FORM SUBMISSION
