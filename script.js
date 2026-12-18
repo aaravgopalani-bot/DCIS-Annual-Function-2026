@@ -10,6 +10,8 @@ const submitBtn = document.getElementById("submitBtn");
 const doneBtn = document.getElementById("doneBtn");
 
 // ------------------------------------
+
+// ------------------------------------
 // 2. DIVISION DROPDOWN
 // ------------------------------------
 
@@ -28,14 +30,14 @@ standardSelect.addEventListener("change", function () {
     ) {
         divisions = [
             "Star", "Sun", "Moon", "Venus",
-            "Ruby (CIE)", "Emerald (CIE)"
+            "Ruby (CIE)", "Earth", "Mars", "Jupiter"
         ];
     } else if (classNumber === 4) {
         divisions = ["Star", "Sun", "Moon", "Venus"];
     } else if (classNumber === 5) {
         divisions = [
             "Star", "Sun", "Moon", "Venus",
-            "Ruby (CIE)", "Emerald (CIE)"
+            "Ruby (CIE)", "Earth", "Mars", "Jupiter"
         ];
     } else if (classNumber >= 6 && classNumber <= 10) {
         divisions = ["A", "B", "C", "D", "E", "CIE"];
@@ -53,8 +55,6 @@ standardSelect.addEventListener("change", function () {
         divisionSelect.appendChild(option);
     });
 });
-
-// ------------------------------------
 // 3. QUICK FUN PULSE
 // ------------------------------------
 
@@ -424,20 +424,36 @@ form.addEventListener("reset", function () {
 });
 
 // ------------------------------------
+
+// ------------------------------------
 // 11. DONE BUTTON
 // ------------------------------------
 
 doneBtn.addEventListener("click", function () {
-    // Browsers may block closing a tab opened by scanning a QR code.
-    window.close();
 
-    // If the browser blocks it, tell the visitor they can close the tab.
-    setTimeout(function () {
-        doneBtn.textContent = "You may close this tab";
-    }, 500);
+    // Hide the thank-you window.
+    thankYouModal.classList.add("hidden");
+
+    // Keep the submitted form visible but permanently locked.
+    form.querySelectorAll("input, select, textarea, button")
+        .forEach(control => {
+            control.disabled = true;
+        });
+
+    // Prevent any further interaction with the rating stars.
+    document.querySelectorAll(".stars span").forEach(star => {
+        star.style.pointerEvents = "none";
+        star.setAttribute("tabindex", "-1");
+    });
+
+    // Return the visitor to the top of the submitted form.
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 });
 
-// ------------------------------------
 // 12. INTERACTIVE BACKGROUND
 // ------------------------------------
 
