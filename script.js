@@ -33,7 +33,10 @@ standardSelect.addEventListener("change", function () {
             "Ruby (CIE)", "Earth", "Mars", "Jupiter"
         ];
     } else if (classNumber === 4) {
-        divisions = ["Star", "Sun", "Moon", "Venus"];
+    divisions = [
+        "Star", "Sun", "Moon", "Venus",
+        "Earth", "Mars", "Jupiter"
+    ];
     } else if (classNumber === 5) {
         divisions = [
             "Star", "Sun", "Moon", "Venus",
